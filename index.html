@@ -279,7 +279,7 @@ section:first-of-type { border-top: 0; }
 /* Resume Paths Strip */
 .paths-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 14px;
   margin-top: 16px;
 }
@@ -288,6 +288,24 @@ section:first-of-type { border-top: 0; }
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 16px;
+}
+.path-addon {
+  margin-top: 12px;
+  background: var(--surface);
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius);
+  padding: 13px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 18px;
+}
+.path-addon-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.addon-badge {
+  font-family: var(--mono); font-size: .7rem; font-weight: 600;
+  padding: 2px 7px; border-radius: 5px;
+  background: var(--surface-2); border: 1px solid var(--line-strong); color: var(--ink-2);
 }
 .path-top {
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -596,13 +614,13 @@ footer a { color: var(--ink-2); }
 
 <main id="top">
 
-<!-- 1. HERO: Minimal text + Interactive Quota Hand-off Timeline Graph -->
+<!-- 1. HERO: Minimal text + Interactive 3-Scenario Continuity Graph -->
 <section class="hero">
   <div class="wrap">
     <div class="hero-grid">
       <div>
-        <h1>Keep AI sessions alive across limits.</h1>
-        <p class="hero-sub"><strong>OAH (Orca Auto Hand-off)</strong> switches Claude, Codex &amp; Antigravity accounts before quota runs out — and recovers local OpenCode models on failure.</p>
+        <h1>Keep AI sessions alive by themselves.</h1>
+        <p class="hero-sub"><strong>OAH (Orca Auto Hand-off)</strong> watches live quota across all your accounts, routes Claude, Codex &amp; Antigravity sessions automatically, and resumes them after resets.</p>
         <div class="cta-row">
           <a class="btn primary" href="#install">Install in Orca</a>
           <a class="btn" href="#flow">See how it routes</a>
@@ -614,23 +632,24 @@ footer a { color: var(--ink-2); }
         </div>
         <div class="hero-meta">
           <span><strong>OAH</strong> in Taigi POJ: <strong>OA̍H</strong> = “alive”</span>
-          <span>Live quota on by default</span>
-          <span>Never crosses services</span>
+          <span>Live quota across all accounts</span>
+          <span>+ Local OpenCode add-on</span>
         </div>
       </div>
 
-      <!-- Interactive SVG Timeline Graph -->
+      <!-- Interactive 3-Mode SVG Continuity Graph -->
       <div class="plate">
         <div class="plate-head">
-          <span class="plate-title" id="hero-graph-title">Quota runway &amp; hand-off timeline</span>
-          <div class="seg" role="group" aria-label="Hand-off mode">
-            <button type="button" id="mode-early" aria-pressed="true">Early switch</button>
+          <span class="plate-title" id="hero-graph-title">How OAH keeps sessions alive</span>
+          <div class="seg" role="group" aria-label="Continuity scenario">
+            <button type="button" id="mode-route" aria-pressed="true">Auto routing</button>
+            <button type="button" id="mode-resume" aria-pressed="false">Auto-resume</button>
             <button type="button" id="mode-limit" aria-pressed="false">At limit</button>
           </div>
         </div>
 
         <svg class="svg-chart" viewBox="0 0 580 250" role="img" aria-labelledby="hero-graph-title hero-graph-desc">
-          <desc id="hero-graph-desc">Line chart showing Account A quota rising over time, switching smoothly to Account B before hitting 100%, while Account A cools down and resets.</desc>
+          <desc id="hero-graph-desc">Interactive diagram showing OAH multi-account auto routing, unattended wait-and-auto-resume when all accounts are full, and Orca-first limit fallback.</desc>
           <defs>
             <marker id="arr-oah" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--oah)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
@@ -638,65 +657,123 @@ footer a { color: var(--ink-2); }
             <marker id="arr-orca" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
               <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--orca)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
             </marker>
+            <marker id="arr-muted" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+              <path d="M1 1.5L8.5 5L1 8.5" fill="none" stroke="var(--ink-3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </marker>
           </defs>
 
-          <!-- Grid lines -->
-          <g stroke="var(--line)" stroke-width="1">
-            <line x1="48" y1="30" x2="556" y2="30" stroke-dasharray="3 4"/>
-            <line x1="48" y1="66" x2="556" y2="66" stroke-dasharray="3 4"/>
-            <line x1="48" y1="138" x2="556" y2="138"/>
-            <line x1="48" y1="210" x2="556" y2="210"/>
+          <!-- MODE 1 (DEFAULT): AUTO MULTI-ACCOUNT ROUTING -->
+          <g id="scene-route">
+            <!-- Left: Active Session -->
+            <rect x="14" y="76" width="132" height="96" rx="10" fill="var(--surface-2)" stroke="var(--line-strong)" stroke-width="1.5"/>
+            <text x="80" y="108" text-anchor="middle" font-size="13" font-weight="700" fill="var(--ink)">Your Session</text>
+            <text x="80" y="128" text-anchor="middle" font-size="11" fill="var(--ink-2)">Terminal or Chat</text>
+            <text x="80" y="150" text-anchor="middle" font-size="10" class="mono" fill="var(--oah)">Stays running</text>
+
+            <!-- Center: OAH Quota Brain -->
+            <rect x="184" y="84" width="116" height="80" rx="10" fill="var(--oah-soft)" stroke="var(--oah)" stroke-width="1.8"/>
+            <text x="242" y="114" text-anchor="middle" font-size="12.5" font-weight="700" fill="var(--oah)">OAH Router</text>
+            <text x="242" y="133" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Live quota +</text>
+            <text x="242" y="148" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">runway forecast</text>
+
+            <!-- Arrow Session -> Router -->
+            <line x1="146" y1="124" x2="178" y2="124" stroke="var(--oah)" stroke-width="2.2" marker-end="url(#arr-oah)"/>
+
+            <!-- Routing arrows from Router to 3 Accounts -->
+            <path d="M 300 106 C 325 106, 330 48, 356 48" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+            <line x1="300" y1="124" x2="354" y2="124" stroke="var(--oah)" stroke-width="2.6" marker-end="url(#arr-oah)"/>
+            <path d="M 300 142 C 325 142, 330 200, 356 200" fill="none" stroke="var(--ink-3)" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#arr-muted)"/>
+
+            <!-- Account A (Low runway - skipped) -->
+            <rect x="362" y="16" width="204" height="62" rx="9" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/>
+            <text x="376" y="37" font-size="11.5" font-weight="600" fill="var(--ink-2)">Account A</text>
+            <text x="552" y="37" text-anchor="end" font-size="10.5" class="mono" fill="var(--warn)">86% · low</text>
+            <rect x="376" y="48" width="176" height="8" rx="4" fill="var(--bg)"/>
+            <rect x="376" y="48" width="151" height="8" rx="4" fill="var(--warn)"/>
+            <text x="376" y="70" font-size="9.5" fill="var(--ink-3)">Leaves seat before stall</text>
+
+            <!-- Account B (Best runway - SELECTED) -->
+            <rect x="362" y="92" width="204" height="66" rx="9" fill="var(--oah-soft)" stroke="var(--oah)" stroke-width="2"/>
+            <text x="376" y="114" font-size="12" font-weight="700" fill="var(--ink)">Account B</text>
+            <text x="552" y="114" text-anchor="end" font-size="10.5" class="mono" font-weight="600" fill="var(--oah)">▶ 22% · picked</text>
+            <rect x="376" y="124" width="176" height="8" rx="4" fill="var(--bg)"/>
+            <rect x="376" y="124" width="39" height="8" rx="4" fill="var(--oah)"/>
+            <text x="376" y="147" font-size="9.5" font-weight="600" fill="var(--oah)">Longest runway · exact resume</text>
+
+            <!-- Account C (Cooling - skipped) -->
+            <rect x="362" y="172" width="204" height="62" rx="9" fill="var(--surface-2)" stroke="var(--line)" stroke-width="1.2"/>
+            <text x="376" y="193" font-size="11.5" font-weight="600" fill="var(--ink-2)">Account C</text>
+            <text x="552" y="193" text-anchor="end" font-size="10.5" class="mono" fill="var(--danger)">100% · cooling</text>
+            <rect x="376" y="204" width="176" height="8" rx="4" fill="var(--bg)"/>
+            <rect x="376" y="204" width="176" height="8" rx="4" fill="var(--danger)"/>
+            <text x="376" y="226" font-size="9.5" fill="var(--ink-3)">Skipped until refill or reset</text>
           </g>
 
-          <!-- Y-axis labels -->
-          <g fill="var(--ink-3)" font-size="11" class="mono" text-anchor="end">
-            <text x="40" y="34">100%</text>
-            <text x="40" y="70">80%</text>
-            <text x="40" y="142">40%</text>
-            <text x="40" y="214">0%</text>
-          </g>
-
-          <!-- X-axis labels -->
-          <g fill="var(--ink-3)" font-size="11" class="mono">
-            <text x="52" y="232">0h</text>
-            <text x="205" y="232">2h</text>
-            <text x="365" y="232">4h</text>
-            <text x="515" y="232">5h reset</text>
-          </g>
-
-          <!-- Limit line label -->
-          <text x="554" y="24" text-anchor="end" font-size="10.5" fill="var(--danger)" font-weight="600">Hard limit (100%)</text>
-
-          <!-- EARLY SWITCH SCENARIO -->
-          <g id="scene-early">
-            <!-- Early threshold band -->
-            <rect x="48" y="30" width="508" height="36" fill="var(--warn-soft)"/>
-            <text x="554" y="59" text-anchor="end" font-size="10.5" fill="var(--warn)" font-weight="600">OAH early threshold</text>
-
-            <!-- Account A curve rising to 80%, then pausing & resetting -->
-            <path d="M 56 196 C 125 182, 185 130, 255 66" fill="none" stroke="var(--warn)" stroke-width="3" stroke-linecap="round"/>
-            <path d="M 255 66 L 490 66 L 518 204 L 552 204" fill="none" stroke="var(--ink-3)" stroke-width="2" stroke-dasharray="4 4"/>
-
-            <!-- Hand-off arc from A (255,66) to B (280,178) -->
-            <path d="M 255 66 C 272 95, 272 140, 280 172" fill="none" stroke="var(--oah)" stroke-width="2.5" marker-end="url(#arr-oah)"/>
-            <circle cx="255" cy="66" r="5" fill="var(--warn)"/>
-            <circle cx="280" cy="178" r="5" fill="var(--oah)"/>
-
-            <!-- Account B continues smoothly -->
-            <path d="M 280 178 C 350 165, 430 132, 548 88" fill="none" stroke="var(--oah)" stroke-width="3" stroke-linecap="round"/>
-
-            <!-- Callout pills -->
-            <g transform="translate(116, 12)">
-              <rect width="132" height="24" rx="6" fill="var(--oah)"/>
-              <text x="66" y="16" text-anchor="middle" font-size="11" font-weight="600" fill="var(--oah-fg)">OAH hands off early</text>
+          <!-- MODE 2: ALL ACCOUNTS FULL -> WAIT & AUTO-RESUME -->
+          <g id="scene-resume" hidden>
+            <!-- Grid lines -->
+            <g stroke="var(--line)" stroke-width="1">
+              <line x1="48" y1="34" x2="556" y2="34" stroke-dasharray="3 4"/>
+              <line x1="48" y1="122" x2="556" y2="122"/>
+              <line x1="48" y1="210" x2="556" y2="210"/>
             </g>
-            <text x="72" y="128" font-size="11.5" font-weight="600" fill="var(--warn)">Account A</text>
-            <text x="366" y="114" font-size="11.5" font-weight="600" fill="var(--oah)">Account B (active)</text>
-            <text x="488" y="198" text-anchor="end" font-size="10.5" fill="var(--ink-3)">A resets → ready</text>
+            <g fill="var(--ink-3)" font-size="11" class="mono" text-anchor="end">
+              <text x="40" y="38">100%</text>
+              <text x="40" y="126">50%</text>
+              <text x="40" y="214">0%</text>
+            </g>
+            <g fill="var(--ink-3)" font-size="11" class="mono">
+              <text x="52" y="232">Working</text>
+              <text x="208" y="232">All full (parked)</text>
+              <text x="424" y="232">Reset → Resumed</text>
+            </g>
+
+            <!-- Parked wait zone -->
+            <rect x="184" y="34" width="214" height="176" fill="var(--warn-soft)"/>
+            <text x="291" y="114" text-anchor="middle" font-size="12" font-weight="700" fill="var(--warn)">OAH parks terminal</text>
+            <text x="291" y="132" text-anchor="middle" font-size="10.5" fill="var(--ink-2)">Waits for earliest reset</text>
+            <text x="291" y="148" text-anchor="middle" font-size="10" class="mono" fill="var(--ink-3)">No lost context or draft</text>
+
+            <!-- Usage hits 100%, stays at 100%, then drops to 0% on reset -->
+            <path d="M 56 172 C 110 142, 148 80, 184 34 L 398 34 L 414 204" fill="none" stroke="var(--danger)" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="184" cy="34" r="5" fill="var(--danger)"/>
+
+            <!-- Auto-resume arrow & active line -->
+            <circle cx="414" cy="204" r="5.5" fill="var(--oah)"/>
+            <path d="M 414 204 C 460 190, 505 162, 552 132" fill="none" stroke="var(--oah)" stroke-width="3" stroke-linecap="round" marker-end="url(#arr-oah)"/>
+
+            <!-- Badges -->
+            <g transform="translate(86, 10)">
+              <rect width="128" height="22" rx="6" fill="var(--danger)"/>
+              <text x="64" y="15" text-anchor="middle" font-size="10.5" font-weight="600" fill="#ffffff">All accounts full</text>
+            </g>
+            <g transform="translate(402, 64)">
+              <rect width="150" height="24" rx="6" fill="var(--oah)"/>
+              <text x="75" y="16" text-anchor="middle" font-size="11" font-weight="600" fill="var(--oah-fg)">Auto-resumes on reset</text>
+            </g>
+            <text x="430" y="106" font-size="10.5" font-weight="600" fill="var(--oah)">Continues unattended</text>
           </g>
 
-          <!-- AT LIMIT SCENARIO -->
+          <!-- MODE 3: AT LIMIT (ORCA FIRST -> OAH FALLBACK) -->
           <g id="scene-limit" hidden>
+            <g stroke="var(--line)" stroke-width="1">
+              <line x1="48" y1="30" x2="556" y2="30" stroke-dasharray="3 4"/>
+              <line x1="48" y1="120" x2="556" y2="120"/>
+              <line x1="48" y1="210" x2="556" y2="210"/>
+            </g>
+            <g fill="var(--ink-3)" font-size="11" class="mono" text-anchor="end">
+              <text x="40" y="34">100%</text>
+              <text x="40" y="124">50%</text>
+              <text x="40" y="214">0%</text>
+            </g>
+            <g fill="var(--ink-3)" font-size="11" class="mono">
+              <text x="52" y="232">0h</text>
+              <text x="205" y="232">2h</text>
+              <text x="365" y="232">4h</text>
+              <text x="515" y="232">5h reset</text>
+            </g>
+            <text x="554" y="24" text-anchor="end" font-size="10.5" fill="var(--danger)" font-weight="600">Hard limit (100%)</text>
+
             <!-- Account A hits 100% -->
             <path d="M 56 196 C 125 182, 195 100, 276 30" fill="none" stroke="var(--danger)" stroke-width="3" stroke-linecap="round"/>
             <path d="M 276 30 L 490 30 L 518 204 L 552 204" fill="none" stroke="var(--danger)" stroke-width="1.8" stroke-dasharray="4 4" opacity=".65"/>
@@ -728,10 +805,10 @@ footer a { color: var(--ink-2); }
         </svg>
 
         <div class="legend">
-          <span class="leg-item"><i class="dot warn"></i> Account A runway</span>
-          <span class="leg-item"><i class="dot oah"></i> Account B (OAH)</span>
+          <span class="leg-item"><i class="dot oah"></i> OAH active / resumed</span>
+          <span class="leg-item"><i class="dot warn"></i> Low runway / parked</span>
           <span class="leg-item"><i class="dot orca"></i> Orca 30s native window</span>
-          <span class="leg-item"><i class="dot danger"></i> Hard limit / cooldown</span>
+          <span class="leg-item"><i class="dot danger"></i> Full / cooling</span>
         </div>
       </div>
     </div>
@@ -820,7 +897,7 @@ footer a { color: var(--ink-2); }
       </svg>
     </div>
 
-    <!-- 3 Service Resume Paths -->
+    <!-- 2 Primary Service Resume Paths + Local OpenCode Add-on -->
     <div class="paths-grid">
       <div class="path-card">
         <div class="path-top">
@@ -849,20 +926,20 @@ footer a { color: var(--ink-2); }
         </div>
         <p class="path-foot">Resumes by session ID first; falls back to a structured hand-off summary.</p>
       </div>
+    </div>
 
-      <div class="path-card">
-        <div class="path-top">
-          <h3>OpenCode (Local LLMs)</h3>
-          <span class="path-tag">auto fallback</span>
-        </div>
-        <div class="path-steps">
-          <span class="step-node">Retry 1×</span>
-          <span class="step-arr">→</span>
-          <span class="step-node ok">Model B</span>
-          <span class="step-arr">→</span>
-          <span class="step-node ok">Model C</span>
-        </div>
-        <p class="path-foot">Ollama, LM Studio &amp; vLLM. 6-try budget, Fibonacci backoff, transient errors only.</p>
+    <div class="path-addon">
+      <div class="path-addon-left">
+        <span class="addon-badge">ADD-ON</span>
+        <h3>OpenCode Local-Model Recovery</h3>
+        <span style="font-size:.82rem;color:var(--ink-2)">Ollama, LM Studio &amp; vLLM · 6-try budget on transient errors</span>
+      </div>
+      <div class="path-steps">
+        <span class="step-node">Retry 1×</span>
+        <span class="step-arr">→</span>
+        <span class="step-node ok">Model B</span>
+        <span class="step-arr">→</span>
+        <span class="step-node ok">Model C</span>
       </div>
     </div>
   </div>
@@ -1032,19 +1109,19 @@ footer a { color: var(--ink-2); }
             <td><span class="pill oah">● Fallback</span><span class="cell-note">Gives Orca 30s first, covers rest</span></td>
           </tr>
           <tr>
-            <th scope="row">Early switch (before 100%)</th>
-            <td><span class="pill none">—</span></td>
-            <td><span class="pill oah">● Full</span><span class="cell-note">Live usage + burn-rate runway</span></td>
+            <th scope="row">Auto multi-account routing</th>
+            <td><span class="pill none">Fixed order</span><span class="cell-note">Steps to next seat only</span></td>
+            <td><span class="pill oah">● Smart</span><span class="cell-note">Live quota across all seats + runway</span></td>
+          </tr>
+          <tr>
+            <th scope="row">Wait for reset &amp; auto-resume</th>
+            <td><span class="pill warn">◐ Chats</span></td>
+            <td><span class="pill oah">● Full</span><span class="cell-note">Parks terminals &amp; resumes on reset</span></td>
           </tr>
           <tr>
             <th scope="row">Terminal continuity</th>
             <td><span class="pill warn">◐ Resume</span><span class="cell-note">After its own limit switch</span></td>
             <td><span class="pill oah">● Full</span><span class="cell-note">ID resume, unsent text, or summary</span></td>
-          </tr>
-          <tr>
-            <th scope="row">Wait for reset (all full)</th>
-            <td><span class="pill warn">◐ Chats</span></td>
-            <td><span class="pill oah">● Full</span><span class="cell-note">Parks terminals &amp; auto-resumes</span></td>
           </tr>
           <tr>
             <th scope="row">Return to preferred seat</th>
@@ -1062,7 +1139,7 @@ footer a { color: var(--ink-2); }
             <td><span class="pill oah">● Full</span><span class="cell-note">Local + paired SSH terminals</span></td>
           </tr>
           <tr>
-            <th scope="row">Local OpenCode recovery</th>
+            <th scope="row">Local OpenCode recovery (add-on)</th>
             <td><span class="pill none">Runs sessions</span></td>
             <td><span class="pill oah">● Full</span><span class="cell-note">Auto-retry + local model fallback</span></td>
           </tr>
@@ -1323,21 +1400,21 @@ orca plugin install . --json            # install from a local checkout</code></
     if (e.key === 'color-scheme') applyScheme(e.newValue);
   });
 
-  // Hero graph mode toggle (Early switch vs At limit)
-  var btnEarly = document.getElementById('mode-early');
-  var btnLimit = document.getElementById('mode-limit');
-  var sceneEarly = document.getElementById('scene-early');
-  var sceneLimit = document.getElementById('scene-limit');
-
-  function setHeroMode(mode) {
-    var isEarly = mode === 'early';
-    btnEarly.setAttribute('aria-pressed', String(isEarly));
-    btnLimit.setAttribute('aria-pressed', String(!isEarly));
-    sceneEarly.toggleAttribute('hidden', !isEarly);
-    sceneLimit.toggleAttribute('hidden', isEarly);
-  }
-  btnEarly.addEventListener('click', function () { setHeroMode('early'); });
-  btnLimit.addEventListener('click', function () { setHeroMode('limit'); });
+  // Hero graph 3-mode toggle (Auto routing / Auto-resume / At limit)
+  var heroModes = [
+    { btn: document.getElementById('mode-route'), scene: document.getElementById('scene-route') },
+    { btn: document.getElementById('mode-resume'), scene: document.getElementById('scene-resume') },
+    { btn: document.getElementById('mode-limit'), scene: document.getElementById('scene-limit') }
+  ];
+  heroModes.forEach(function (item) {
+    item.btn.addEventListener('click', function () {
+      heroModes.forEach(function (other) {
+        var active = other === item;
+        other.btn.setAttribute('aria-pressed', String(active));
+        other.scene.toggleAttribute('hidden', !active);
+      });
+    });
+  });
 
   // Interactive 4-tab panel preview
   var tabs = document.querySelectorAll('.mock-tabs [role="tab"]');
