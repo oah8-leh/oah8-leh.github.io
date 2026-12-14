@@ -932,14 +932,14 @@ footer a { color: var(--ink-2); }
       <div class="path-addon-left">
         <span class="addon-badge">ADD-ON</span>
         <h3>OpenCode Local-Model Recovery</h3>
-        <span style="font-size:.82rem;color:var(--ink-2)">Ollama, LM Studio &amp; vLLM · 6-try budget on transient errors</span>
+        <span style="font-size:.82rem;color:var(--ink-2)">Ollama, LM Studio &amp; vLLM · retries the current model on transient errors (never switches models)</span>
       </div>
       <div class="path-steps">
-        <span class="step-node">Retry 1×</span>
+        <span class="step-node">Transient error</span>
         <span class="step-arr">→</span>
-        <span class="step-node ok">Model B</span>
+        <span class="step-node">5s–2m backoff</span>
         <span class="step-arr">→</span>
-        <span class="step-node ok">Model C</span>
+        <span class="step-node ok">Retry same model (×6)</span>
       </div>
     </div>
   </div>
@@ -1141,7 +1141,7 @@ footer a { color: var(--ink-2); }
           <tr>
             <th scope="row">Local OpenCode recovery (add-on)</th>
             <td><span class="pill none">Runs sessions</span></td>
-            <td><span class="pill oah">● Full</span><span class="cell-note">Auto-retry + local model fallback</span></td>
+            <td><span class="pill oah">● Full</span><span class="cell-note">Auto-retry current model (Fibonacci backoff)</span></td>
           </tr>
         </tbody>
       </table>
@@ -1199,7 +1199,7 @@ footer a { color: var(--ink-2); }
               <span class="hist-time">48m ago</span>
             </div>
             <div class="hist-row">
-              <span><strong>OpenCode</strong> qwen3 → llama3.3 (503 retry #2)</span>
+              <span><strong>OpenCode</strong> qwen3 retried (503 · attempt 2/6)</span>
               <span class="hist-time">2h ago</span>
             </div>
           </div>
