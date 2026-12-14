@@ -394,9 +394,46 @@ section:first-of-type { border-top: 0; }
   box-shadow: var(--shadow);
 }
 .mock-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px 16px; border-bottom: 1px solid var(--line);
+  padding: 12px 16px 10px; border-bottom: 1px solid var(--line);
   background: var(--surface-2);
+}
+.mock-head-top {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+}
+.mock-head-sub {
+  margin-top: 4px; font-family: var(--mono); font-size: .72rem; color: var(--ink-3);
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+}
+.mock-callout {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 7px 10px; margin-bottom: 10px; border-radius: 7px;
+  background: var(--warn-soft); border: 1px solid color-mix(in srgb, var(--warn) 38%, var(--line));
+  font-size: .76rem; color: var(--ink);
+}
+.mock-callout strong { color: var(--warn); font-weight: 600; }
+.mock-btn {
+  font: 500 .7rem var(--sans); padding: 3px 8px; border-radius: 5px;
+  background: var(--surface); border: 1px solid var(--line-strong); color: var(--ink-2);
+  white-space: nowrap; flex: none;
+}
+.mock-btn.ok { color: var(--oah); border-color: color-mix(in srgb, var(--oah) 45%, var(--line)); }
+.acc-bars {
+  grid-column: 1 / -1; display: grid; gap: 5px; margin-top: 2px;
+}
+.acc-bar-row {
+  display: grid; grid-template-columns: 44px 1fr 78px; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: .7rem; color: var(--ink-2);
+}
+.acc-bar-row .bar-track { grid-column: auto; height: 5px; }
+.acc-bar-val { text-align: right; white-space: nowrap; }
+.hist-day {
+  font-family: var(--mono); font-size: .7rem; font-weight: 600; color: var(--ink-3);
+  padding: 2px 0 6px; border-bottom: 1px solid var(--line);
+}
+.mock-section-chip {
+  margin-top: 8px; padding: 7px 10px; border-radius: 7px;
+  background: var(--surface-2); border: 1px solid var(--line);
+  font-size: .78rem; color: var(--ink-2); display: flex; justify-content: space-between;
 }
 .mock-title { font-weight: 600; font-size: .86rem; display: flex; align-items: center; gap: 8px; }
 .mock-switch {
@@ -1149,20 +1186,26 @@ footer a { color: var(--ink-2); }
   </div>
 </section>
 
-<!-- 5. INSIDE ORCA: Interactive 4-Tab Panel Preview + Claude Status Line -->
+<!-- 5. INSIDE ORCA: Full-Detail 4-Tab Panel Preview + Claude Status Line -->
 <section id="panel">
   <div class="wrap">
     <div class="sec-head">
-      <h2>Quiet 4-tab sidebar &amp; live status line</h2>
-      <p class="sec-sub">Monochrome, hairline-divided, and fast — click the tabs to preview.</p>
+      <h2>Full-detail 4-tab panel &amp; live status line</h2>
+      <p class="sec-sub">Every account window, waiting session, action button, and 7-day history in Orca’s sidebar — click the tabs to inspect.</p>
     </div>
 
     <div class="panel-showcase">
-      <!-- Interactive Mini Panel -->
+      <!-- Interactive Full-Detail Mini Panel -->
       <div class="mock-window">
         <div class="mock-head">
-          <span class="mock-title">OAH v0.20.0</span>
-          <span class="mock-switch">Auto <i></i></span>
+          <div class="mock-head-top">
+            <span class="mock-title">OAH (Orca Auto Hand-off) v0.20.0</span>
+            <span class="mock-switch">Auto <i></i></span>
+          </div>
+          <div class="mock-head-sub">
+            <span>Auto · Early when away · Live quota on</span>
+            <span>Updated 12s ago ↻</span>
+          </div>
         </div>
         <div class="mock-tabs" role="tablist" aria-label="OAH panel tabs">
           <button type="button" role="tab" aria-selected="true" aria-controls="mp-accounts" id="mt-accounts">Accounts</button>
@@ -1172,34 +1215,48 @@ footer a { color: var(--ink-2); }
         </div>
         <div class="mock-body">
           <div class="mock-pane" id="mp-accounts" role="tabpanel" aria-labelledby="mt-accounts">
+            <div class="mock-callout">
+              <span><strong>Waiting:</strong> 1 Codex terminal parked · auto-resumes at 14:00</span>
+              <span class="mock-btn">Wait here</span>
+            </div>
             <div class="acc-row">
-              <span class="acc-name"><i class="dot warn"></i> Claude · work</span>
-              <span class="acc-meta">5h 82% · wk 64%</span>
-              <div class="bar-track"><div class="bar-fill warn" style="width:82%"></div></div>
+              <span class="acc-name"><i class="dot warn"></i> Claude · work <span class="acc-meta">(active)</span></span>
+              <span class="mock-btn ok">Early hand off</span>
+              <div class="acc-bars">
+                <div class="acc-bar-row"><span>5h</span><div class="bar-track"><div class="bar-fill warn" style="width:82%"></div></div><span class="acc-bar-val">82% · 1h 12m</span></div>
+                <div class="acc-bar-row"><span>Weekly</span><div class="bar-track"><div class="bar-fill ok" style="width:64%"></div></div><span class="acc-bar-val">64% · 2d</span></div>
+                <div class="acc-bar-row"><span>Fable</span><div class="bar-track"><div class="bar-fill danger" style="width:100%"></div></div><span class="acc-bar-val" style="color:var(--danger)">100% full</span></div>
+              </div>
             </div>
             <div class="acc-row">
               <span class="acc-name"><i class="dot oah"></i> Claude · personal</span>
-              <span class="acc-meta">5h 18% · wk 24%</span>
-              <div class="bar-track"><div class="bar-fill ok" style="width:18%"></div></div>
+              <span class="acc-meta">Best runway</span>
+              <div class="acc-bars">
+                <div class="acc-bar-row"><span>5h</span><div class="bar-track"><div class="bar-fill ok" style="width:18%"></div></div><span class="acc-bar-val">18% · 4h 20m</span></div>
+                <div class="acc-bar-row"><span>Weekly</span><div class="bar-track"><div class="bar-fill ok" style="width:24%"></div></div><span class="acc-bar-val">24% · 5d</span></div>
+              </div>
             </div>
             <div class="acc-row">
-              <span class="acc-name"><i class="dot danger"></i> Claude · backup</span>
-              <span class="acc-meta">Cooling · resets 14:00</span>
-              <div class="bar-track"><div class="bar-fill danger" style="width:100%"></div></div>
+              <span class="acc-name"><i class="dot danger"></i> Claude · backup <span class="acc-meta">cooling</span></span>
+              <span class="mock-btn">End cooldown</span>
+              <div class="acc-bars">
+                <div class="acc-bar-row"><span>5h</span><div class="bar-track"><div class="bar-fill danger" style="width:100%"></div></div><span class="acc-bar-val">Resets 14:00</span></div>
+              </div>
             </div>
           </div>
 
           <div class="mock-pane" id="mp-history" role="tabpanel" aria-labelledby="mt-history" hidden>
+            <div class="hist-day">Today</div>
             <div class="hist-row">
-              <span><strong>Claude</strong> work → personal (early runway)</span>
-              <span class="hist-time">2m ago</span>
+              <span><strong>Claude</strong> work → personal <span class="acc-meta">(low runway)</span></span>
+              <span style="display:flex;align-items:center;gap:8px"><span class="mock-btn">Move back</span><span class="hist-time">2m ago</span></span>
             </div>
             <div class="hist-row">
-              <span><strong>Codex</strong> team → solo (moved by Orca)</span>
+              <span><strong>Codex</strong> team → solo <span class="acc-meta">(moved by Orca)</span></span>
               <span class="hist-time">48m ago</span>
             </div>
             <div class="hist-row">
-              <span><strong>OpenCode</strong> qwen3 retried (503 · attempt 2/6)</span>
+              <span><strong>OpenCode</strong> qwen3 retried <span class="acc-meta">(503 · attempt 2/6)</span></span>
               <span class="hist-time">2h ago</span>
             </div>
           </div>
@@ -1207,16 +1264,18 @@ footer a { color: var(--ink-2); }
           <div class="mock-pane" id="mp-settings" role="tabpanel" aria-labelledby="mt-settings" hidden>
             <div class="set-row"><span>Pick account</span><span class="set-val">Auto (smart)</span></div>
             <div class="set-row"><span>Timing</span><span class="set-val">Early when away</span></div>
+            <div class="set-row"><span>When all used</span><span class="set-val">Wait &amp; auto-resume</span></div>
             <div class="set-row"><span>Session on screen</span><span class="set-val">Ask (20s countdown)</span></div>
-            <div class="set-row"><span>Live quota</span><span class="set-val">On</span></div>
-            <div class="set-row"><span>Claude status line</span><span class="set-val">On</span></div>
+            <div class="set-row"><span>Live quota &amp; Claude status line</span><span class="set-val">Both On</span></div>
+            <div class="mock-section-chip"><span>▸ Advanced (thresholds, model policy, jobs)</span><span class="acc-meta">14 options</span></div>
+            <div class="mock-section-chip"><span>▸ OpenCode local recovery (add-on)</span><span class="acc-meta">Ollama · LM Studio · vLLM</span></div>
           </div>
 
           <div class="mock-pane" id="mp-update" role="tabpanel" aria-labelledby="mt-update" hidden>
-            <div class="set-row"><span>Installed</span><span class="set-val">v0.20.0</span></div>
-            <div class="set-row"><span>Latest on GitHub</span><span class="set-val">v0.20.0 (up to date)</span></div>
+            <div class="set-row"><span>Installed / Latest</span><span class="set-val">v0.20.0 (up to date)</span></div>
+            <div class="set-row"><span>Actions</span><span style="display:flex;gap:6px"><span class="mock-btn">Check now</span><span class="mock-btn ok">Update now</span></span></div>
             <div class="set-row"><span>Check every 12h</span><span class="set-val">On</span></div>
-            <div class="set-row"><span>New permissions</span><span class="set-val">Always asks first</span></div>
+            <div class="set-row"><span>Update automatically</span><span class="set-val">Off (always asks on new perms)</span></div>
           </div>
         </div>
       </div>
