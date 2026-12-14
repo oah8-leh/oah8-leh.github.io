@@ -183,6 +183,7 @@ section:first-of-type { border-top: 0; }
 }
 .hero h1 { font-size: clamp(2rem, 4vw, 3.1rem); letter-spacing: -.03em; margin-bottom: 14px; text-wrap: balance; }
 .hero-sub { color: var(--ink-2); font-size: 1.04rem; max-width: 44ch; margin-bottom: 22px; }
+.hero-sub strong { color: var(--ink); font-weight: 600; }
 .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
@@ -601,7 +602,7 @@ footer a { color: var(--ink-2); }
     <div class="hero-grid">
       <div>
         <h1>Keep AI sessions alive across limits.</h1>
-        <p class="hero-sub">Orca plugin that switches Claude, Codex &amp; Antigravity accounts before quota runs out — and recovers local OpenCode models on failure.</p>
+        <p class="hero-sub"><strong>OAH (Orca Auto Hand-off)</strong> switches Claude, Codex &amp; Antigravity accounts before quota runs out — and recovers local OpenCode models on failure.</p>
         <div class="cta-row">
           <a class="btn primary" href="#install">Install in Orca</a>
           <a class="btn" href="#flow">See how it routes</a>
