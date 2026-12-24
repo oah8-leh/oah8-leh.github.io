@@ -12,10 +12,10 @@ try {
   }
 } catch (e) {}
 </script>
-<title>OAH (Orca Auto Hand-off) v0.20.0</title>
-<meta name="description" content="OAH (Orca Auto Hand-off) keeps Claude, Codex and Antigravity sessions alive by themselves with live multi-account routing, auto-resume on reset, and a local OpenCode recovery add-on. Echoes OA̍H (Taigi POJ: alive).">
-<meta property="og:title" content="OAH (Orca Auto Hand-off) v0.20.0">
-<meta property="og:description" content="Keep AI sessions alive by themselves: auto multi-account routing, wait-and-auto-resume on reset, full-detail 4-tab panel, and local OpenCode recovery for Orca.">
+<title>OAH (Orca Auto Hand-off) v0.24.0</title>
+<meta name="description" content="OAH (Orca Auto Hand-off) keeps Claude, Codex and Antigravity sessions alive by themselves with live multi-account routing, auto-resume on reset, and a local OpenCode and Hermes recovery add-on. Echoes OA̍H (Taigi POJ: alive).">
+<meta property="og:title" content="OAH (Orca Auto Hand-off) v0.24.0">
+<meta property="og:description" content="Keep AI sessions alive by themselves: auto multi-account routing, wait-and-auto-resume on reset, full-detail 4-tab panel, and local OpenCode and Hermes recovery for Orca.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://oah8-leh.github.io/">
 <link rel="canonical" href="https://oah8-leh.github.io/">
@@ -605,7 +605,7 @@ footer a { color: var(--ink-2); }
         <path d="M16 19l5-6" stroke="var(--oah-fg)" stroke-width="2.8" stroke-linecap="round"/>
       </svg>
       <span>OAH</span>
-      <span class="ver-pill">v0.20.0</span>
+      <span class="ver-pill">v0.24.0</span>
     </a>
 
     <ul class="nav-links">
@@ -930,8 +930,8 @@ footer a { color: var(--ink-2); }
     <div class="feat-addon">
       <div class="addon-left">
         <span class="addon-badge">ADD-ON</span>
-        <h3>OpenCode Local-Model Recovery</h3>
-        <span style="font-size:.82rem;color:var(--ink-2)">Ollama, LM Studio &amp; vLLM · retries current model on transient errors (never switches models)</span>
+        <h3>OpenCode &amp; Hermes Local-Model Recovery</h3>
+        <span style="font-size:.82rem;color:var(--ink-2)">Ollama, LM Studio, vLLM &amp; llama.cpp · retries current model on transient errors (never switches models)</span>
       </div>
       <div class="path-steps">
         <span class="step-node">Transient error</span>
@@ -1169,7 +1169,7 @@ footer a { color: var(--ink-2); }
             <td><span class="pill oah">● Full</span><span class="cell-note">Local + paired SSH terminals</span></td>
           </tr>
           <tr>
-            <th scope="row">Local OpenCode recovery (add-on)</th>
+            <th scope="row">Local OpenCode &amp; Hermes recovery (add-on)</th>
             <td><span class="pill none">Runs sessions</span></td>
             <td><span class="pill oah">● Full</span><span class="cell-note">Auto-retry current model (Fibonacci backoff)</span></td>
           </tr>
@@ -1191,7 +1191,7 @@ footer a { color: var(--ink-2); }
       <div class="mock-window">
         <div class="mock-head">
           <div class="mock-head-top">
-            <span class="mock-title">OAH (Orca Auto Hand-off) v0.20.0</span>
+            <span class="mock-title">OAH (Orca Auto Hand-off) v0.24.0</span>
             <span class="mock-switch">Auto <i></i></span>
           </div>
           <div class="mock-head-sub">
@@ -1260,11 +1260,11 @@ footer a { color: var(--ink-2); }
             <div class="set-row"><span>Session on screen</span><span class="set-val">Ask (20s countdown)</span></div>
             <div class="set-row"><span>Live quota &amp; Claude status line</span><span class="set-val">Both On</span></div>
             <div class="mock-section-chip"><span>▸ Advanced (thresholds, model policy, jobs)</span><span class="acc-meta">14 options</span></div>
-            <div class="mock-section-chip"><span>▸ OpenCode local recovery (add-on)</span><span class="acc-meta">Ollama · LM Studio · vLLM</span></div>
+            <div class="mock-section-chip"><span>▸ OpenCode &amp; Hermes local recovery (add-on)</span><span class="acc-meta">Ollama · LM Studio · vLLM · llama.cpp</span></div>
           </div>
 
           <div class="mock-pane" id="mp-update" role="tabpanel" aria-labelledby="mt-update" hidden>
-            <div class="set-row"><span>Installed / Latest</span><span class="set-val">v0.20.0 (up to date)</span></div>
+            <div class="set-row"><span>Installed / Latest</span><span class="set-val">v0.24.0 (up to date)</span></div>
             <div class="set-row"><span>Actions</span><span style="display:flex;gap:6px"><span class="mock-btn">Check now</span><span class="mock-btn ok">Update now</span></span></div>
             <div class="set-row"><span>Check every 12h</span><span class="set-val">On</span></div>
             <div class="set-row"><span>Update automatically</span><span class="set-val">Off (always asks on new perms)</span></div>
@@ -1343,7 +1343,7 @@ footer a { color: var(--ink-2); }
             <table class="mini-tbl">
               <thead><tr><th>Command</th><th>Action</th></tr></thead>
               <tbody>
-                <tr><td><code>oah status [--json]</code></td><td>Accounts, usage windows, runway, circuit state, waiting sessions &amp; OpenCode recoveries</td></tr>
+                <tr><td><code>oah status [--json]</code></td><td>Accounts, usage windows, runway, circuit state, waiting sessions &amp; OpenCode / Hermes recoveries</td></tr>
                 <tr><td><code>oah active [service]</code></td><td>Active account(s) for scripts and external agents</td></tr>
                 <tr><td><code>oah use &lt;account&gt; [--force]</code></td><td>Select account and hand off the on-screen session</td></tr>
                 <tr><td><code>oah handoff | next [service]</code></td><td>Hand off focused session, or pick next healthy account</td></tr>
@@ -1392,7 +1392,7 @@ orca plugin install . --json            # install from a local checkout</code></
 
 <footer>
   <div class="wrap">
-    <span>OAH v0.20.0 · MIT · by <a href="https://github.com/ngoohebi">ngoohebi</a></span>
+    <span>OAH v0.24.0 · MIT · by <a href="https://github.com/ngoohebi">ngoohebi</a></span>
     <a href="https://github.com/oah8-leh/oah">Source</a>
     <a href="https://github.com/oah8-leh/oah/issues">Issues</a>
   </div>
